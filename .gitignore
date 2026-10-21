@@ -1,0 +1,6 @@
+BSvenv/
+.env
+
+__pycache__/
+*.pye
+
