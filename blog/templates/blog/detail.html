@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ post.title }} | BlogSphere</title>
+  <link rel="stylesheet" href="{% static 'blog/home.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/detail.css' %}">
+</head>
+<body>
+  <main class="detail">
+    <a class="back" href="{% url 'home' %}">&larr; Back to home</a>
+
+    <article class="glass-card">
+      <a class="chip" href="#">{{ post.category.category_name }}</a>
+      <h1>{{ post.title }}</h1>
+
+      <p class="meta">
+        By {{ post.author.username }} · {{ post.created_at|date:"M d, Y" }}
+      </p>
+
+      {% if post.cover %}
+        <img class="cover" src="{{ post.cover.url }}" alt="{{ post.title }}">
+      {% endif %}
+
+      <p class="lead">{{ post.description }}</p>
+      <div class="content">{{ post.content|linebreaks }}</div>
+    </article>
+  </main>
+</body>
+</html>

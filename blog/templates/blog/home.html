@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlogSphere</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'blog/home.css' %}">
+</head>
+<body>
+<div class="blob one"></div><div class="blob two"></div>
+
+<nav>
+<div class="logo">Blog<span>Sphere</span></div>
+<div>
+<a href="#">Explore</a>
+<a href="#">Login</a>
+<a href="#" class="btn">Start Writing</a>
+</div>
+</nav>
+
+<header class="hero">
+<h1>Where ideas<br><em>orbit</em> together.</h1>
+<p>Read, write and connect with curious minds. Pick a topic and dive in.</p>
+<div class="chips">
+{% for category in categories %}
+<a class="chip" href="#">{{ category.category_name }}</a>
+{% empty %}
+<a class="chip" href="#">No categories yet</a>
+{% endfor %}
+</div>
+</header>
+
+<main>
+{% for featured in featured_posts %}
+<section class="featured">
+<div class="glass-card">
+<span class="chip">Featured</span>
+{% if featured.cover %}
+<img class="cover" src="{{ featured.cover.url }}" alt="{{ featured.title }}">
+{% endif %}
+<h2><a href="{% url 'detail' featured.slug %}">{{ featured.title }}</a></h2>
+<p>{{ featured.description }}</p>
+<p class="meta">
+{{ featured.category.category_name }} · {{ featured.author.username }} · {{ featured.created_at|date:"M d, Y" }}
+</p>
+</div>
+</section>
+{% endfor %}
+
+<h2 class="section-title">Fresh from the sphere</h2>
+<div class="grid">
+{% for post in posts %}
+<article class="card">
+<span class="tag">{{ post.category.category_name|default:"General" }}</span>
+<h3><a href="{% url 'detail' post.slug %}">{{ post.title }}</a></h3>
+<p>{{ post.content|truncatewords:25 }}</p>
+<div class="meta">
+<span>by {{ post.author.username }}</span>
+<span>{{ post.created_at|date:"M d, Y" }}</span>
+</div>
+</article>
+{% empty %}
+<p class="empty">No posts yet. Be the first to write one.</p>
+{% endfor %}
+</div>
+</main>
+
+<footer>© BlogSphere</footer>
+</body>
+</html>
