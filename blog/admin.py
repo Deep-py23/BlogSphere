@@ -10,8 +10,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ("title", "author", "category", "is_featured", "status", "created_at")
-    list_filter = ("status", "category", "is_featured", "created_at")
+    list_display = ("title", "author", "category", "status", "created_at")
+    list_filter = ("status", "category", "created_at")
     search_fields = ("title", "description", "content")
-    prepopulated_fields = {"slug": ("title",)}
     ordering = ("-created_at",)
