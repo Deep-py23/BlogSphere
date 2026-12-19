@@ -1,5 +1,4 @@
 from django.db import models
-from django.contrib.auth.models import User
 from django.conf import settings
 from django.utils.text import slugify
 
@@ -52,8 +51,4 @@ class Post(models.Model):
             slug = f'{base}-{n}'
             n +=1
         return slug
-
-
-
-
 
